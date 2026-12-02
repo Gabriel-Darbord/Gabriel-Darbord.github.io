@@ -1,0 +1,49 @@
+---
+import PostItem from '../../components/PostItem.astro';
+import WritingList from '../../components/WritingList.astro';
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../lib/posts';
+import { elsewhere } from '../../lib/writing';
+
+const posts = await getPosts();
+---
+
+<Base title="Posts" description="Posts by Gabriel Darbord on software evolution, Pharo, Moose and tools for AI agents.">
+	<div class="container page">
+		<header class="page-intro">
+			<p class="eyebrow">Posts</p>
+			<h1>Writing</h1>
+			<p>
+				On software evolution, Pharo, Moose, and tools for AI agents. Follow the <a href="/rss.xml">RSS feed</a> for new
+				posts.
+			</p>
+		</header>
+
+		{
+			posts.length > 0 && (
+				<section class="list" aria-label="Posts on this site">
+					{posts.map((post) => (
+						<PostItem post={post} />
+					))}
+				</section>
+			)
+		}
+
+		<section class="list section" aria-labelledby="elsewhere">
+			<div class="section-title">
+				<h2 id="elsewhere">Elsewhere</h2>
+			</div>
+			<WritingList entries={elsewhere} />
+		</section>
+	</div>
+</Base>
+
+<style>
+	.list {
+		max-width: var(--measure);
+	}
+
+	.list:first-of-type {
+		margin-top: 0;
+	}
+</style>

@@ -1,0 +1,442 @@
+/* Purple for the structure: headings, rules, rings. Red for what you click. */
+:root {
+	color-scheme: light;
+	--paper: #fbf9f7;
+	--surface: #ffffff;
+	--ink: #241f27;
+	--heading: #34184a;
+	--muted: #5c5462;
+	--faint: #736a79;
+	--line: #e8e2e8;
+	--accent: #8f0d0d;
+	--accent-hover: #6b0909;
+	--purple: #8a63c9;
+	/* The purple, dark enough to read as text on paper. */
+	--purple-text: #63389e;
+	--purple-soft: #efe7fa;
+	--tag: #f2edf2;
+	--shadow: 0 1px 2px rgb(40 20 60 / 6%), 0 8px 24px -12px rgb(40 20 60 / 18%);
+
+	--font-display-stack: var(--font-display), Georgia, serif;
+	--font-body-stack: var(--font-body), system-ui, sans-serif;
+	--font-mono-stack: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+	--measure: 44rem;
+	--wide: 60rem;
+	--gutter: clamp(1rem, 4vw, 2rem);
+	--radius: 10px;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--paper: #131116;
+	--surface: #1b1820;
+	--ink: #ece6ef;
+	--heading: #e7dbf8;
+	--muted: #b6adbd;
+	--faint: #958c9d;
+	--line: #2f2a36;
+	--accent: #ef8a7c;
+	--accent-hover: #f6ab9f;
+	--purple: #a688e0;
+	--purple-text: #c3aef2;
+	--purple-soft: #2d2440;
+	--tag: #25212b;
+	--shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 10px 28px -14px rgb(0 0 0 / 60%);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	scroll-padding-top: 1rem;
+}
+
+body {
+	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--font-body-stack);
+	font-size: 1.0625rem;
+	line-height: 1.65;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+main {
+	flex: 1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	font-family: var(--font-display-stack);
+	color: var(--heading);
+	line-height: 1.2;
+	margin: 0 0 0.5em;
+	text-wrap: balance;
+}
+
+h1 {
+	font-size: clamp(2.2rem, 5vw, 3.1rem);
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+h2 {
+	font-size: 1.6rem;
+	font-weight: 700;
+}
+
+h3 {
+	font-size: 1.15rem;
+	font-weight: 600;
+}
+
+p {
+	margin: 0 0 1em;
+	text-wrap: pretty;
+}
+
+a {
+	color: var(--accent);
+	text-decoration-line: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+	text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+	transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+a:hover {
+	color: var(--accent-hover);
+	text-decoration-color: currentColor;
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+code,
+pre,
+kbd {
+	font-family: var(--font-mono-stack);
+	font-size: 0.9em;
+}
+
+:not(pre) > code {
+	background: var(--tag);
+	padding: 0.1em 0.35em;
+	border-radius: 4px;
+}
+
+hr {
+	border: 0;
+	border-top: 1px solid var(--line);
+	margin: 2.5rem 0;
+}
+
+.skip-link {
+	position: absolute;
+	left: 1rem;
+	top: -3rem;
+	padding: 0.5rem 0.9rem;
+	background: var(--accent);
+	color: var(--paper);
+	border-radius: 6px;
+	z-index: 10;
+}
+
+.skip-link:focus {
+	top: 1rem;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Layout */
+
+.container {
+	width: min(100% - 2 * var(--gutter), var(--wide));
+	margin-inline: auto;
+}
+
+.narrow {
+	width: min(100% - 2 * var(--gutter), var(--measure));
+	margin-inline: auto;
+}
+
+.page {
+	padding-block: clamp(2rem, 6vw, 4rem) 4rem;
+}
+
+.page-intro {
+	max-width: var(--measure);
+	margin-bottom: 2.5rem;
+}
+
+.page-intro p:not(.eyebrow) {
+	color: var(--muted);
+	font-size: 1.125rem;
+}
+
+.section {
+	margin-top: clamp(3rem, 8vw, 4.5rem);
+}
+
+/* A section heading carries the purple rule of the CV. */
+.section-title {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	flex-wrap: wrap;
+	margin-bottom: 1.5rem;
+	padding-bottom: 0.5rem;
+	border-bottom: 2px solid var(--purple);
+}
+
+.section-title h2 {
+	margin: 0;
+}
+
+.section-title a {
+	font-size: 0.95rem;
+	white-space: nowrap;
+}
+
+.eyebrow {
+	font-family: var(--font-body-stack);
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	font-size: 0.75rem;
+	font-weight: 700;
+	color: var(--accent);
+	margin: 0 0 0.5rem;
+}
+
+/* Small things */
+
+.pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	padding: 0.2em 0.7em;
+	border-radius: 999px;
+	background: var(--tag);
+	color: var(--muted);
+	font-size: 0.85rem;
+	line-height: 1.6;
+	white-space: nowrap;
+}
+
+.pill-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.award {
+	background: var(--purple-soft);
+	color: var(--heading);
+	font-weight: 700;
+}
+
+.muted {
+	color: var(--muted);
+}
+
+/* Cards */
+
+.card-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+	gap: 1rem;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	height: 100%;
+	padding: 1.1rem 1.2rem 1.2rem;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+	border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+	box-shadow: var(--shadow);
+	transform: translateY(-2px);
+}
+
+.card h3 {
+	margin: 0;
+	font-size: 1.05rem;
+}
+
+/* The whole card is the link. */
+.card h3 a {
+	color: var(--heading);
+	text-decoration: none;
+}
+
+.card h3 a::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: var(--radius);
+}
+
+.card p {
+	margin: 0;
+	color: var(--muted);
+	font-size: 0.95rem;
+	line-height: 1.55;
+}
+
+.card .where {
+	margin-top: auto;
+	padding-top: 0.6rem;
+	font-size: 0.8rem;
+	color: var(--faint);
+}
+
+/* Buttons */
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	padding: 0.5em 1em;
+	border-radius: 999px;
+	border: 1px solid var(--line);
+	background: var(--surface);
+	color: var(--ink);
+	font-size: 0.95rem;
+	font-weight: 700;
+	text-decoration: none;
+	transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.button:hover {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+
+.button.primary {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--paper);
+}
+
+.button.primary:hover {
+	background: var(--accent-hover);
+	border-color: var(--accent-hover);
+	color: var(--paper);
+}
+
+/* Prose: posts and longer texts */
+
+.prose {
+	max-width: var(--measure);
+}
+
+.prose h2 {
+	margin-top: 2.2em;
+	font-size: 1.45rem;
+}
+
+.prose h3 {
+	margin-top: 1.8em;
+}
+
+.prose ul,
+.prose ol {
+	padding-left: 1.3em;
+	margin: 0 0 1em;
+}
+
+.prose li + li {
+	margin-top: 0.3em;
+}
+
+.prose blockquote {
+	margin: 1.5em 0;
+	padding: 0.2em 0 0.2em 1.1em;
+	border-left: 3px solid var(--purple);
+	color: var(--muted);
+}
+
+.prose pre {
+	padding: 1rem 1.1rem;
+	border-radius: 8px;
+	border: 1px solid var(--line);
+	overflow-x: auto;
+	line-height: 1.5;
+	font-size: 0.875rem;
+	tab-size: 4;
+}
+
+.prose img {
+	border-radius: 8px;
+}
+
+.prose table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.95rem;
+}
+
+.prose th,
+.prose td {
+	text-align: left;
+	padding: 0.45em 0.6em;
+	border-bottom: 1px solid var(--line);
+}
+
+/* Shiki: two themes, the page's theme picks one. */
+:root[data-theme='dark'] .astro-code,
+:root[data-theme='dark'] .astro-code span {
+	color: var(--shiki-dark) !important;
+	background-color: var(--shiki-dark-bg) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition: none !important;
+		animation: none !important;
+	}
+}

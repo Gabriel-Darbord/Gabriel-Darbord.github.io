@@ -1,0 +1,43 @@
+---
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/projects';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+	title="Projects"
+	description="Open-source projects by Gabriel Darbord: tools for AI agents, software analysis, testing, observability and sound."
+>
+	<div class="container page">
+		<header class="page-intro">
+			<p class="eyebrow">Projects</p>
+			<h1>Things I built</h1>
+			<p>
+				Open-source tools for AI agents, software analysis, testing and observability. Most are built on{' '}
+				<a href="https://pharo.org">Pharo</a>, a live programming environment, and{' '}
+				<a href="https://modularmoose.org">Moose</a>, a platform that analyses software written in many languages, which I help maintain.
+			</p>
+		</header>
+
+		<ul class="card-grid">
+			{
+				projects.map((project) => (
+					<li>
+						<ProjectCard project={project} />
+					</li>
+				))
+			}
+		</ul>
+
+		<p class="more">
+			See more on <a href="https://github.com/Gabriel-Darbord">GitHub</a>.
+		</p>
+	</div>
+</Base>
+
+<style>
+	.more {
+		margin-top: 2.5rem;
+		color: var(--muted);
+	}
+</style>

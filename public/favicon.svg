@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="30" fill="#5b2d8e"/>
+  <circle cx="32" cy="32" r="27" fill="none" stroke="#ef8a7c" stroke-width="2"/>
+  <text x="32" y="41.5" text-anchor="middle" font-family="'Roboto Slab', Georgia, serif" font-weight="700" font-size="26" fill="#fbf9f7">GD</text>
+</svg>

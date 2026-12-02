@@ -1,0 +1,73 @@
+---
+import FormattedDate from './FormattedDate.astro';
+
+export interface WritingEntry {
+	title: string;
+	href: string;
+	date: Date;
+	/** The blog it appeared on, when it is not this site. */
+	blog?: string;
+}
+
+interface Props {
+	entries: WritingEntry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ul class="writing">
+	{
+		entries.map((entry) => (
+			<li>
+				<FormattedDate date={entry.date} />
+				<a href={entry.href}>{entry.title}</a>
+				{entry.blog && <span class="blog">{entry.blog}</span>}
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.writing {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		display: grid;
+		grid-template-columns: 9.5rem minmax(0, 1fr) auto;
+		gap: 0.25rem 1.25rem;
+		align-items: baseline;
+		padding: 0.7rem 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	li > :global(time),
+	.blog {
+		color: var(--faint);
+		font-size: 0.875rem;
+	}
+
+	a {
+		color: var(--heading);
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	a:hover {
+		color: var(--accent);
+		text-decoration: underline;
+	}
+
+	@media (max-width: 40rem) {
+		li {
+			grid-template-columns: 1fr;
+		}
+
+		li > :global(time) {
+			order: -1;
+		}
+	}
+</style>

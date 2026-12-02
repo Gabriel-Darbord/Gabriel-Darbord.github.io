@@ -1,0 +1,46 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+	project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<article class="card project">
+	<p class="area">{project.area}</p>
+	<h3><a href={project.href}>{project.name}</a></h3>
+	<p>{project.description}</p>
+	{
+		project.links && (
+			<p class="links">
+				{project.links.map((link) => (
+					<a href={link.href}>{link.label}</a>
+				))}
+			</p>
+		)
+	}
+</article>
+
+<style>
+	.area {
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--purple-text);
+	}
+
+	/* Above the link that covers the card. */
+	.links {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1rem;
+		margin-top: auto;
+		padding-top: 0.5rem;
+		font-size: 0.875rem;
+	}
+</style>

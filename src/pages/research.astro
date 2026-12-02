@@ -1,0 +1,154 @@
+---
+import PublicationItem from '../components/PublicationItem.astro';
+import { publications } from '../data/publications';
+import { topics } from '../data/work';
+import Base from '../layouts/Base.astro';
+
+const years = [...new Set(publications.map((publication) => publication.year))].sort((a, b) => b - a);
+---
+
+<Base
+	title="Research"
+	description="Gabriel Darbord's research on software evolution: AI agents for code, automated code review, test selection, data migration, and publications."
+>
+	<div class="container page">
+		<header class="page-intro">
+			<p class="eyebrow">Research</p>
+			<h1>Software that keeps changing</h1>
+			<p>
+				Software is never done: it gains features, changes frameworks and architectures, and now part of it is written
+				by AI agents. I study how to make that evolution safe and affordable, with models of the code, analyses of what
+				it does, and tools that check each change.
+			</p>
+		</header>
+
+		<section aria-labelledby="now">
+			<div class="section-title">
+				<h2 id="now">Now</h2>
+			</div>
+			<div class="topics">
+				{
+					topics.map((topic) => (
+						<section id={topic.id} aria-labelledby={`${topic.id}-title`}>
+							<h3 id={`${topic.id}-title`}>{topic.title}</h3>
+							<p>{topic.details}</p>
+						</section>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="section" id="thesis" aria-labelledby="thesis-title">
+			<div class="section-title">
+				<h2 id="thesis-title">PhD</h2>
+			</div>
+			<div class="thesis">
+				<p>
+					<a href="https://theses.hal.science/tel-05600194"
+						>Metamodel-based language-agnostic approach to unit test generation from execution traces</a
+					>. Université de Lille and Inria, with Berger-Levrault, supervised by Anne Etien and Nicolas Anquetil.
+					Defended on 5 December 2025.
+				</p>
+				<p class="muted">
+					It turns recorded executions of legacy applications into unit tests that developers can read and keep,
+					whatever the language, and comes with the <a href="https://github.com/Evref-BL/Modest">Modest</a> tool.
+				</p>
+			</div>
+		</section>
+
+		<section class="section" id="publications" aria-labelledby="publications-title">
+			<div class="section-title">
+				<h2 id="publications-title">Publications</h2>
+				<a href="https://orcid.org/0000-0001-7364-7567">ORCID →</a>
+			</div>
+			{
+				years.map((year) => (
+					<div class="year-group">
+						<h3 class="year">{year}</h3>
+						<div>
+							{publications
+								.filter((publication) => publication.year === year)
+								.map((publication) => (
+									<PublicationItem publication={publication} />
+								))}
+						</div>
+					</div>
+				))
+			}
+		</section>
+	</div>
+</Base>
+
+<style>
+	.topics {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+		gap: 1.5rem 2.5rem;
+	}
+
+	.topics section {
+		padding-left: 1rem;
+		border-left: 3px solid var(--purple);
+		scroll-margin-top: 5rem;
+	}
+
+	.topics h3 {
+		margin: 0 0 0.3rem;
+	}
+
+	.topics p {
+		margin: 0;
+		color: var(--muted);
+	}
+
+	.thesis {
+		max-width: var(--measure);
+	}
+
+	.thesis p:last-child {
+		margin: 0;
+	}
+
+	.year-group {
+		display: grid;
+		grid-template-columns: 5rem minmax(0, 1fr);
+		gap: 1rem;
+		padding-top: 1.25rem;
+	}
+
+	.year-group + .year-group {
+		border-top: 1px solid var(--line);
+	}
+
+	h3.year {
+		font-size: 1.4rem;
+		color: var(--purple-text);
+		margin: 0;
+		position: sticky;
+		top: 5rem;
+		align-self: start;
+	}
+
+	.year-group :global(.publication .year) {
+		display: none;
+	}
+
+	.year-group :global(.publication:first-child) {
+		padding-top: 0;
+	}
+
+	.year-group :global(.publication:last-child) {
+		border-bottom: 0;
+	}
+
+	@media (max-width: 48rem) {
+		.year-group {
+			grid-template-columns: 1fr;
+			gap: 0.25rem;
+		}
+
+		h3.year {
+			position: static;
+		}
+	}
+</style>

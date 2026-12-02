@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Base from '../../layouts/Base.astro';
+import { getPosts, type Post, readingMinutes } from '../../lib/posts';
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+	post: Post;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, date, updated, tags, cover, coverAlt } = post.data;
+---
+
+<Base title={title} description={description} image={cover} type="article">
+	<article class="narrow page">
+		<header class="post-header">
+			<p class="meta">
+				<FormattedDate date={date} />
+				<span aria-hidden="true">·</span>
+				<span>{readingMinutes(post)} min read</span>
+				{post.data.draft && <span class="pill">Draft</span>}
+			</p>
+			<h1>{title}</h1>
+			<p class="description">{description}</p>
+			{
+				tags.length > 0 && (
+					<ul class="pill-list">
+						{tags.map((tag) => (
+							<li class="pill">{tag}</li>
+						))}
+					</ul>
+				)
+			}
+			{
+				updated && (
+					<p class="updated">
+						Updated <FormattedDate date={updated} />
+					</p>
+				)
+			}
+		</header>
+		{cover && <Image class="cover" src={cover} alt={coverAlt ?? ''} widths={[720, 1080, 1440]} sizes="(max-width: 46rem) 100vw, 44rem" />}
+		<div class="prose">
+			<Content />
+		</div>
+		<footer class="post-footer">
+			<a href="/posts">← All posts</a>
+		</footer>
+	</article>
+</Base>
+
+<style>
+	.post-header {
+		margin-bottom: 2rem;
+		padding-bottom: 1.5rem;
+		border-bottom: 2px solid var(--purple);
+	}
+
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		align-items: center;
+		color: var(--faint);
+		font-size: 0.92rem;
+		margin-bottom: 0.6rem;
+	}
+
+	h1 {
+		font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+	}
+
+	.description {
+		font-size: 1.15rem;
+		color: var(--muted);
+	}
+
+	.updated {
+		margin: 0.75rem 0 0;
+		font-size: 0.9rem;
+		color: var(--faint);
+	}
+
+	.cover {
+		width: 100%;
+		border-radius: var(--radius);
+		margin-bottom: 2rem;
+	}
+
+	.post-footer {
+		margin-top: 3rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--line);
+		font-weight: 700;
+	}
+</style>

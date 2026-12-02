@@ -1,0 +1,102 @@
+---
+import { KIND_LABELS, ME, type Publication } from '../data/publications';
+
+interface Props {
+	publication: Publication;
+}
+
+const { publication } = Astro.props;
+---
+
+<article class="publication">
+	<p class="meta">
+		<span class="year">{publication.year}</span>
+		<span class="pill">{KIND_LABELS[publication.kind]}</span>
+		{publication.award && <span class="pill award">★ {publication.award}</span>}
+	</p>
+	<h3><a href={publication.record.href}>{publication.title}</a></h3>
+	<p class="authors">
+		{
+			publication.authors.map((author, index) => (
+				<>
+					{index > 0 && ', '}
+					{author === ME ? <strong>{author}</strong> : author}
+				</>
+			))
+		}
+	</p>
+	<p class="venue">{publication.venue}</p>
+	<p class="links">
+		{publication.pdf && <a href={publication.pdf}>PDF</a>}
+		<a href={publication.record.href}>{publication.record.archive}</a>
+		{publication.doi && <a href={`https://doi.org/${publication.doi}`}>DOI</a>}
+	</p>
+</article>
+
+<style>
+	.publication {
+		padding: 1.25rem 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.publication:first-child {
+		padding-top: 0;
+	}
+
+	p {
+		margin: 0;
+	}
+
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		margin-bottom: 0.4rem;
+	}
+
+	.year {
+		font-family: var(--font-display-stack);
+		font-weight: 700;
+		color: var(--accent);
+	}
+
+	h3 {
+		margin: 0 0 0.3rem;
+		font-size: 1.12rem;
+		line-height: 1.35;
+	}
+
+	h3 a {
+		color: var(--heading);
+		text-decoration: none;
+	}
+
+	h3 a:hover {
+		color: var(--accent);
+		text-decoration: underline;
+	}
+
+	.authors {
+		color: var(--muted);
+		font-size: 0.95rem;
+	}
+
+	.authors strong {
+		color: var(--ink);
+	}
+
+	.venue {
+		font-style: italic;
+		color: var(--muted);
+		font-size: 0.95rem;
+	}
+
+	.links {
+		display: flex;
+		gap: 1rem;
+		margin-top: 0.45rem;
+		font-size: 0.9rem;
+		font-weight: 700;
+	}
+</style>
